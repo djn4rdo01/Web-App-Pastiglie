@@ -1,20 +1,30 @@
-# Le mie pastiglie — app collegata a Supabase
+# Le mie pastiglie — attivazione notifiche (fase 1)
 
-## Prima di pubblicare
-1. Apri `config.js` e sostituisci `INSERISCI-QUI-EMAIL-ACCOUNT` con l'indirizzo email dell'utente Supabase che hai creato. Non aggiungere la password.
-2. Carica tutti i file di questa cartella nella root del repository GitHub Pages.
-3. Attendi la pubblicazione e apri il sito. La consultazione è pubblica; per modificare usa la password dell'account condiviso.
+Questa versione aggiunge il pulsante di attivazione delle notifiche e registra in Supabase la subscription di ogni dispositivo. L'invio automatico non è ancora attivo: sarà configurato nella fase successiva con una Supabase Edge Function e un'attività pianificata.
 
-## Funzioni presenti
-- lettura del programma condiviso dal database Supabase;
-- accesso con password (email tecnica configurata nel file, non mostrata all'utente);
-- inserimento, modifica ed eliminazione delle voci;
-- orari multipli, frequenza giornaliera, ogni 2 giorni, settimanale, giorni selezionati o fino a 20 date;
-- navigazione del calendario e conferma/annullamento delle registrazioni.
+## 1. Configura config.js
 
-## Limiti da completare
-- Le notifiche push non sono ancora implementate.
-- Il manifest contiene un'icona vuota: aggiungere icone PWA prima della distribuzione definitiva.
-- Il prototipo usa il fuso orario locale del dispositivo per la navigazione; il servizio notifiche dovrà essere configurato separatamente con Europe/Rome.
-- Le policy iniziali rendono i dati leggibili pubblicamente. Non inserire dati personali o sanitari identificabili.
-- Le notifiche non sono un allarme medico e possono arrivare in ritardo o non arrivare.
+Mantieni `supabaseUrl`, `supabasePublishableKey` e `sharedAuthEmail` già configurati. La chiave VAPID pubblica verrà inserita nel campo `vapidPublicKey` dopo averla generata. Non mettere mai nel file la chiave VAPID privata, la service_role key o password.
+
+## 2. Crea la tabella delle iscrizioni
+
+In Supabase → SQL Editor → New query, esegui tutto il contenuto di `supabase/migrations/20261230_push_subscriptions.sql`.
+
+## 3. Pubblica i file
+
+Carica tutti i file del pacchetto nella root del repository GitHub Pages, sostituendo quelli precedenti. Il service worker ha una nuova versione della cache.
+
+## 4. Attiva il dispositivo
+
+Apri il sito pubblicato, accedi con la password condivisa e premi “Attiva notifiche”. Consenti le notifiche quando il browser lo chiede.
+
+Su iPhone/iPad: apri il sito in Safari, usa Condividi → Aggiungi alla schermata Home, avvia l'app dalla schermata Home e poi attiva le notifiche. Web Push richiede iOS/iPadOS 16.4 o successivo.
+
+## Importante
+
+- Questa fase registra le iscrizioni; da sola non invia ancora notifiche.
+- Ogni dispositivo deve attivare separatamente le notifiche.
+- Il pulsante richiede il login con l'account condiviso.
+- I permessi possono essere negati o revocati dalle impostazioni del browser/dispositivo.
+- Le notifiche push possono essere ritardate o non recapitate e non sono un sistema di allarme medico.
+- Il database `medications` e `intakes` resta pubblicamente leggibile come già configurato; non inserire dati personali o sanitari identificabili.
