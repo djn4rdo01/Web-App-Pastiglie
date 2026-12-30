@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Promemoria personale per organizzare le pastiglie.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Le mie pastiglie</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--ink:#202638;--muted:#758096;--line:#e6e9f0;--accent:#5269c9;--accent-soft:#edf0ff;--green:#23845b;--green-soft:#e8f6ef;--red:#b94b55;--shadow:0 8px 28px rgba(34,47,83,.06)}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit} button{cursor:pointer} .app{max-width:680px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:24px 2px 18px;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+    h1{font-size:21px;line-height:1.2;margin:0;font-weight:750;letter-spacing:-.4px} .sub{color:var(--muted);font-size:13px;margin-top:3px}
+    .icon-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;width:42px;height:42px;display:grid;place-items:center}
+    .screen{display:none}.screen.active{display:block}.date-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);margin-bottom:16px}
+    .date-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.date-title{font-size:18px;font-weight:720;text-transform:capitalize}.date-actions{display:flex;gap:7px}
+    .nav-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:20px}.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+    .today-link{border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700}
+    .day-hint{color:var(--muted);font-size:13px;margin-top:8px}
+    .section-heading{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-heading h2{font-size:15px;margin:0}.count{font-size:12px;color:var(--muted)}
+    .dose{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(34,47,83,.025)}
+    .status{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;flex:none;background:#f0f2f6;color:#9aa3b3}.dose.taken .status{background:var(--green-soft);color:var(--green)}
+    .dose-main{min-width:0;flex:1}.dose-name{font-weight:700;font-size:15px;overflow-wrap:anywhere}.dose-time{font-size:13px;color:var(--muted);margin-top:3px}
+    .dose-action{border:0;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:750;background:var(--accent-soft);color:var(--accent);white-space:nowrap}.dose.taken .dose-action{background:#f2f4f7;color:#697386}
+    .empty{background:#fff;border:1px dashed #d9deea;border-radius:17px;text-align:center;padding:30px 18px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin:8px 0 3px}
+    .primary{width:100%;border:0;border-radius:15px;background:var(--accent);color:white;padding:15px;font-weight:750;box-shadow:0 6px 16px rgba(82,105,201,.2);margin-top:14px}
+    .secondary{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:var(--ink);font-weight:650}
+    .form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px}.form-card h2{font-size:15px;margin:0 0 14px}
+    label{display:block;font-size:13px;font-weight:650;color:#4e586d;margin:12px 0 6px}input[type=text],input[type=date],input[type=time],select{width:100%;border:1px solid #dfe3ec;background:#fff;border-radius:11px;padding:11px 12px;color:var(--ink);min-height:44px;outline:none}
+    input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(82,105,201,.1)}
+    .row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.small-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;color:var(--ink);font-weight:650}
+    .time-row,.custom-row{display:flex;gap:8px;margin:8px 0}.time-row input,.custom-row input{flex:1}.remove-btn{border:0;background:#fff0f0;color:var(--red);border-radius:10px;padding:0 12px}
+    .weekday-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}.weekday{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;color:var(--muted);font-size:12px}.weekday.selected{background:var(--accent-soft);border-color:#cbd3ff;color:var(--accent);font-weight:750}
+    .help{font-size:12px;color:var(--muted);margin:7px 0 0}.form-actions{display:flex;gap:9px;margin-top:15px}.form-actions button{flex:1}.danger{color:var(--red);background:#fff;border:1px solid #f0d7da;border-radius:12px;padding:11px;font-weight:650}
+    .list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border-bottom:0}.list-item small{display:block;color:var(--muted);margin-top:3px}
+    .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#202638;color:white;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}.toast.show{opacity:1}
+    .back{border:0;background:transparent;color:var(--accent);font-weight:700;padding:8px 0}.topline{display:flex;align-items:center;gap:12px;margin:2px 0 17px}.topline h1{font-size:20px}
+    @media(min-width:600px){.app{padding-left:26px;padding-right:26px}.dose{padding:16px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8M9 3v4l-4.5 8.2A4 4 0 0 0 8 21h8a4 4 0 0 0 3.5-5.8L15 7V3"/><path d="M7 14h10"/></svg></div><div><h1>Le mie pastiglie</h1><div class="sub">Il tuo promemoria quotidiano</div></div></div>
+    <button class="icon-btn" id="homeInfo" aria-label="Informazioni" title="Informazioni">ⓘ</button>
+  </header>
+
+  <main id="home" class="screen active">
+    <section class="date-card">
+      <div class="date-top"><div class="date-title" id="dateTitle"></div><div class="date-actions"><button class="nav-btn" id="prevDay" aria-label="Giorno precedente">‹</button><button class="nav-btn" id="nextDay" aria-label="Giorno successivo">›</button></div></div>
+      <div class="day-hint" id="dateHint"></div>
+      <div style="margin-top:12px"><button class="today-link" id="todayBtn">Torna a oggi</button></div>
+    </section>
+    <div class="section-heading"><h2>Programma della giornata</h2><span class="count" id="doseCount"></span></div>
+    <div id="doseList"></div>
+    <button class="primary" id="manageBtn">＋ &nbsp; Modifica pastiglie</button>
+  </main>
+
+  <main id="manage" class="screen">
+    <div class="topline"><button class="back" id="backHome">← Indietro</button><h1>Modifica pastiglie</h1></div>
+    <div class="form-card"><h2>Pastiglie salvate</h2><div id="medList"></div></div>
+    <button class="primary" id="addBtn">＋ &nbsp; Aggiungi pastiglia</button>
+    <p class="help" style="text-align:center;margin-top:12px">Le modifiche vengono salvate su questo dispositivo.</p>
+  </main>
+
+  <main id="editor" class="screen">
+    <div class="topline"><button class="back" id="cancelEditor">← Indietro</button><h1 id="editorTitle">Aggiungi pastiglia</h1></div>
+    <form id="medForm">
+      <section class="form-card">
+        <h2>Informazioni</h2>
+        <label for="medName">Nome della pastiglia</label><input id="medName" type="text" maxlength="80" placeholder="Es. Pastiglia del mattino" required>
+        <div class="row"><div><label for="startDate">Data di inizio</label><input id="startDate" type="date" required></div><div><label for="endDate">Data di fine</label><input id="endDate" type="date"></div></div>
+        <p class="help">Lascia vuota la data di fine se non è prevista.</p>
+      </section>
+      <section class="form-card"><h2>Orari di assunzione</h2><div id="times"></div><button type="button" class="small-btn" id="addTime">＋ Aggiungi orario</button></section>
+      <section class="form-card">
+        <h2>Frequenza</h2>
+        <label for="frequency">Quando va assunta?</label>
+        <select id="frequency"><option value="daily">Ogni giorno</option><option value="every2">Una volta ogni 2 giorni</option><option value="weekly">Una volta alla settimana</option><option value="weekdays">Scegli giorni della settimana</option><option value="custom">Personalizzato</option></select>
+        <div id="weekdayArea" hidden><label>Giorni della settimana</label><div class="weekday-grid" id="weekdayGrid"></div></div>
+        <div id="customArea" hidden><label>Date specifiche (massimo 20)</label><div id="customDates"></div><button type="button" class="small-btn" id="addCustom">＋ Aggiungi data</button><p class="help">Le date devono rientrare nel periodo di validità impostato sopra.</p></div>
+        <p class="help" id="frequencyHelp"></p>
+      </section>
+      <div class="form-actions"><button type="button" class="secondary" id="cancelEditor2">Annulla</button><button type="submit" class="primary" style="margin:0">Salva pastiglia</button></div>
+      <div id="deleteArea" style="margin-top:10px"></div>
+    </form>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), weekdays=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const iso=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
+const fromIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const plus=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=s=>fromIso(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const uid=()=>Math.random().toString(36).slice(2,10);
+let meds=JSON.parse(localStorage.getItem('pill-meds-v1')||'[]');
+let taken=JSON.parse(localStorage.getItem('pill-taken-v1')||'{}');
+let selected=iso(today()), editingId=null;
+function save(){localStorage.setItem('pill-meds-v1',JSON.stringify(meds));localStorage.setItem('pill-taken-v1',JSON.stringify(taken))}
+function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+name).classList.add('active');window.scrollTo(0,0)}
+function scheduled(m,date){
+ if(date<m.start||(m.end&&date>m.end))return false;
+ let d=fromIso(date),start=fromIso(m.start),diff=Math.round((d-start)/86400000),wd=(d.getDay()+6)%7;
+ if(m.frequency==='daily')return true;
+ if(m.frequency==='every2')return diff%2===0;
+ if(m.frequency==='weekly')return diff%7===0;
+ if(m.frequency==='weekdays')return (m.weekdays||[]).includes(wd);
+ return (m.customDates||[]).includes(date);
+}
+function renderHome(){
+ let d=fromIso(selected),now=iso(today());$('#dateTitle').textContent=fmt(selected);$('#dateHint').textContent=selected===now?'Oggi':selected<now?'Consultazione di un giorno passato':'Giorno futuro · sola lettura';
+ $('#prevDay').disabled=selected<=iso(plus(today(),-7));$('#nextDay').disabled=selected>=iso(plus(today(),30));$('#todayBtn').style.display=selected===now?'none':'inline-block';
+ let entries=[];meds.forEach(m=>{if(scheduled(m,selected))(m.times||[]).forEach(t=>entries.push({m,time:t,key:`${selected}|${m.id}|${t}`}))});
+ entries.sort((a,b)=>a.time.localeCompare(b.time));$('#doseCount').textContent=entries.length?`${entries.filter(e=>taken[e.key]).length}/${entries.length} completate`:'';
+ let list=$('#doseList');list.innerHTML='';
+ if(!entries.length){list.innerHTML='<div class="empty"><div style="font-size:25px">☼</div><strong>Nessuna pastiglia in programma</strong>Non risultano assunzioni programmate per questo giorno.</div>';return}
+ entries.forEach(e=>{let done=!!taken[e.key],future=selected>now;let el=document.createElement('div');el.className='dose'+(done?' taken':'');
+ el.innerHTML=`<div class="status">${done?'✓':'○'}</div><div class="dose-main"><div class="dose-name"></div><div class="dose-time">${e.time}</div></div>${future?'':`<button class="dose-action">${done?'Annulla':'Segna presa'}</button>`}`;
+ el.querySelector('.dose-name').textContent=e.m.name;
+ let b=el.querySelector('button');if(b)b.addEventListener('click',()=>{if(taken[e.key])delete taken[e.key];else taken[e.key]=true;save();renderHome()});list.appendChild(el)});
+}
+function renderManage(){let box=$('#medList');box.innerHTML='';if(!meds.length){box.innerHTML='<div class="empty" style="padding:20px"><strong>Nessuna pastiglia aggiunta</strong>Inizia creando la tua prima voce.</div>';return}
+ meds.forEach(m=>{let x=document.createElement('div');x.className='list-item';let desc=(m.times||[]).join(' · ')+' · '+({daily:'Ogni giorno',every2:'Ogni 2 giorni',weekly:'Ogni settimana',weekdays:'Giorni selezionati',custom:'Date personalizzate'}[m.frequency]);x.innerHTML='<div><b></b><small></small></div><button class="secondary">Modifica</button>';x.querySelector('b').textContent=m.name;x.querySelector('small').textContent=desc;x.querySelector('button').onclick=()=>openEditor(m.id);box.appendChild(x)})}
+function openEditor(id=null){editingId=id;let m=meds.find(x=>x.id===id);$('#editorTitle').textContent=m?'Modifica pastiglia':'Aggiungi pastiglia';$('#medName').value=m?.name||'';$('#startDate').value=m?.start||iso(today());$('#endDate').value=m?.end||'';$('#frequency').value=m?.frequency||'daily';$('#times').innerHTML='';(m?.times||['08:00']).forEach(addTimeRow);$('#weekdayGrid').innerHTML='';weekdays.forEach((w,i)=>{let b=document.createElement('button');b.type='button';b.className='weekday'+(m?.weekdays?.includes(i)?' selected':'');b.textContent=w;b.onclick=()=>b.classList.toggle('selected');$('#weekdayGrid').appendChild(b)});$('#customDates').innerHTML='';(m?.customDates||[]).forEach(addCustomRow);$('#deleteArea').innerHTML=m?'<button type="button" class="danger" id="deleteMed">Rimuovi pastiglia</button>':'';if(m)$('#deleteMed').onclick=()=>{if(confirm('Rimuovere questa pastiglia?')){meds=meds.filter(x=>x.id!==id);Object.keys(taken).forEach(k=>{if(k.includes('|'+id+'|'))delete taken[k]});save();show('manage');renderManage();toast('Pastiglia rimossa')}};syncFrequency();show('editor')}
+function addTimeRow(value='08:00'){let r=document.createElement('div');r.className='time-row';r.innerHTML='<input type="time" required><button type="button" class="remove-btn" aria-label="Rimuovi orario">×</button>';r.querySelector('input').value=value;r.querySelector('button').onclick=()=>{if($('#times').children.length>1)r.remove();else toast('Inserisci almeno un orario')};$('#times').appendChild(r)}
+function addCustomRow(value=''){if($('#customDates').children.length>=20){toast('Puoi inserire al massimo 20 date');return}let r=document.createElement('div');r.className='custom-row';r.innerHTML='<input type="date" required><button type="button" class="remove-btn" aria-label="Rimuovi data">×</button>';r.querySelector('input').value=value;r.querySelector('button').onclick=()=>r.remove();$('#customDates').appendChild(r)}
+function syncFrequency(){let f=$('#frequency').value;$('#weekdayArea').hidden=f!=='weekdays';$('#customArea').hidden=f!=='custom';$('#frequencyHelp').textContent=f==='weekly'?'La ricorrenza settimanale segue il giorno della settimana della data di inizio.':f==='every2'?'La ricorrenza parte dalla data di inizio e si ripete a giorni alterni.':''}
+$('#prevDay').onclick=()=>{selected=iso(plus(fromIso(selected),-1));renderHome()};$('#nextDay').onclick=()=>{selected=iso(plus(fromIso(selected),1));renderHome()};$('#todayBtn').onclick=()=>{selected=iso(today());renderHome()};
+$('#manageBtn').onclick=()=>{renderManage();show('manage')};$('#backHome').onclick=()=>{selected=iso(today());renderHome();show('home')};
+$('#addBtn').onclick=()=>openEditor();function cancel(){renderManage();show('manage')}$('#cancelEditor').onclick=cancel;$('#cancelEditor2').onclick=cancel;
+$('#addTime').onclick=()=>addTimeRow();$('#addCustom').onclick=()=>addCustomRow();$('#frequency').onchange=syncFrequency;
+$('#medForm').onsubmit=e=>{e.preventDefault();let name=$('#medName').value.trim(),start=$('#startDate').value,end=$('#endDate').value,frequency=$('#frequency').value,times=[...$('#times').querySelectorAll('input')].map(x=>x.value).filter(Boolean).sort();
+ if(!name||!start||!times.length){toast('Completa i campi obbligatori');return}if(end&&end<start){toast('La data di fine precede quella di inizio');return}
+ let weekdaysSelected=[...$('#weekdayGrid').children].map((b,i)=>b.classList.contains('selected')?i:null).filter(x=>x!==null);
+ let customDates=[...$('#customDates').querySelectorAll('input')].map(x=>x.value).filter(Boolean);
+ if(frequency==='weekdays'&&!weekdaysSelected.length){toast('Seleziona almeno un giorno');return}if(frequency==='custom'&&!customDates.length){toast('Aggiungi almeno una data');return}
+ if(frequency==='custom'&&customDates.some(x=>x<start||(end&&x>end))){toast('Le date personalizzate devono rientrare nel periodo');return}
+ let data={id:editingId||uid(),name,start,end,frequency,times,weekdays:weekdaysSelected,customDates:[...new Set(customDates)].sort()};
+ if(editingId)meds=meds.map(x=>x.id===editingId?data:x);else meds.push(data);save();renderManage();show('manage');toast('Pastiglia salvata')};
+$('#homeInfo').onclick=()=>alert('Promemoria personale: i dati sono salvati solo in questo browser e su questo dispositivo. Per sicurezza, non usare questa app come unico sistema di promemoria medico.');
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
+selected=iso(today());renderHome();
+</script>
+</body></html>
