@@ -1,17 +1,20 @@
-# Le mie pastiglie
+# Le mie pastiglie — app collegata a Supabase
 
-Piccola PWA statica in italiano, pensata per GitHub Pages.
+## Prima di pubblicare
+1. Apri `config.js` e sostituisci `INSERISCI-QUI-EMAIL-ACCOUNT` con l'indirizzo email dell'utente Supabase che hai creato. Non aggiungere la password.
+2. Carica tutti i file di questa cartella nella root del repository GitHub Pages.
+3. Attendi la pubblicazione e apri il sito. La consultazione è pubblica; per modificare usa la password dell'account condiviso.
 
-## Pubblicazione su GitHub Pages
-1. Crea un repository GitHub e carica `index.html`, `manifest.webmanifest`, `service-worker.js` e `icon.svg` nella cartella principale.
-2. Apri **Settings → Pages**.
-3. In **Build and deployment**, seleziona **Deploy from a branch**, scegli `main` e `/ (root)`, quindi salva.
-4. Attendi la pubblicazione e apri l'indirizzo HTTPS generato da GitHub Pages.
+## Funzioni presenti
+- lettura del programma condiviso dal database Supabase;
+- accesso con password (email tecnica configurata nel file, non mostrata all'utente);
+- inserimento, modifica ed eliminazione delle voci;
+- orari multipli, frequenza giornaliera, ogni 2 giorni, settimanale, giorni selezionati o fino a 20 date;
+- navigazione del calendario e conferma/annullamento delle registrazioni.
 
-## Installazione
-- Android/Chrome: menu del browser → **Installa app** o **Aggiungi a schermata Home**.
-- iPhone/iPad: Safari → Condividi → **Aggiungi alla schermata Home**.
-
-## Dati e limiti
-I dati sono memorizzati nel `localStorage` del browser e non vengono inviati a un server. Cancellando i dati del browser si possono perdere. Non c'è sincronizzazione tra dispositivi.
-La PWA può essere aperta offline dopo il primo caricamento. Non implementa notifiche push o promemoria affidabili quando il browser è chiuso. Non usarla come unico sistema per ricordare terapie o assunzioni.
+## Limiti da completare
+- Le notifiche push non sono ancora implementate.
+- Il manifest contiene un'icona vuota: aggiungere icone PWA prima della distribuzione definitiva.
+- Il prototipo usa il fuso orario locale del dispositivo per la navigazione; il servizio notifiche dovrà essere configurato separatamente con Europe/Rome.
+- Le policy iniziali rendono i dati leggibili pubblicamente. Non inserire dati personali o sanitari identificabili.
+- Le notifiche non sono un allarme medico e possono arrivare in ritardo o non arrivare.

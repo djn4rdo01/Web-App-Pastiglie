@@ -1,18 +1,1 @@
-{
-  "name": "Le mie pastiglie",
-  "short_name": "Pastiglie",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f6f7fb",
-  "theme_color": "#f6f7fb",
-  "lang": "it",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Le mie pastiglie","short_name":"Pastiglie","start_url":"./","display":"standalone","background_color":"#f6f7fb","theme_color":"#f6f7fb","icons":[]}
